@@ -1,0 +1,296 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+/* Hero */
+.hero-section {
+    background-color: #0e0f10;
+    color: white;
+    padding: 60px 40px;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+    color: #b5ff00;
+    display: inline-block;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.hero-text strong {
+    color: #b5ff00;
+}
+
+.hero-image-wrapper {
+    position: relative;
+}
+
+.circle-border {
+    border: 2px solid #b5ff00;
+    border-radius: 50%;
+    width: 300px;
+    height: 370px;
+    padding: 10px;
+    display: inline-block;
+}
+
+.circle-border img {
+    width: 275px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 60%;
+    background-color: white;
+}
+
+/* Floating decorative icons */
+.floating-icon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #5f45ff, #3b28cc);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.floating-icon::before {
+    content: "✦";
+    display: block;
+    color: white;
+    font-size: 22px;
+    text-align: center;
+    line-height: 40px;
+}
+
+.top-right {
+    top: -20px;
+    right: -20px;
+}
+
+.bottom-left {
+    bottom: -20px;
+    left: -20px;
+}
+
+
+    /* === Tabs === */
+    .category-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        border: 2px solid #c6ff00;
+        padding: 10px;
+        border-radius: 20px;
+    }
+
+    .tab-button {
+        padding: 10px 25px;
+        border-radius: 18px;
+        background-color: transparent;
+        border: none;
+        font-weight: bold;
+        color: #b5ff00;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .tab-button.active {
+        background-color: #e6e6e6;
+        color: #000;
+    }
+
+    /* === Blog Cards === */
+    .blog-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .blog-card {
+        background-color: white;
+        color: black;
+        border-radius: 25px;
+        width: 320px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        position: relative;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .blog-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 20px rgba(181, 255, 0, 0.4);
+        /* neon green glow */
+    }
+
+    .image-container {
+        position: relative;
+        width: 100%;
+        height: 230px;
+        overflow: hidden;
+    }
+
+    .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+    }
+
+    .top-title {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-shadow: 10px 0px 15px rgba(177, 184, 154, 0.9);
+        z-index: 2;
+    }
+
+    .blog-content {
+        padding: 15px 20px;
+        padding-bottom: 30px;
+        font-size: 0.9rem;
+        flex-grow: 1;
+    }
+
+    .read-info {
+        font-size: 0.8rem;
+        color: #555;
+        margin-bottom: 5px;
+    }
+
+    /* === More Button === */
+    .more-button {
+        margin: 40px auto 0;
+        display: block;
+        padding: 10px 25px;
+        background-color: #1a1a1a;
+        color: white;
+        border: 1px solid #b5ff00;
+        border-radius: 12px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+
+{% if hero %}
+<section class="hero-section bg-black">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Don’t Just Gain info<br><span>Build Knowledge</span></h1>
+            <p>
+                Whether you’re a new investor or a market expert, we’ve got something for everyone at the <strong>TRACO</strong> blog
+            </p>
+        </div>
+        <div class="hero-image-wrapper">
+            <div class="circle-border">
+                <img src="{{ hero.image.url }}" alt="Hero Image">
+            </div>
+            <!-- Decorative floating icons -->
+            <div class="floating-icon top-right"></div>
+            <div class="floating-icon bottom-left"></div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<!-- Category Tabs -->
+<div class="category-tabs">
+    {% for category in categories %}
+    <button class="tab-button" onclick="showCategory('{{ category.id }}', this)">
+        {{ category.name }}
+    </button>
+    {% endfor %}
+</div>
+
+<!-- Blog Cards -->
+{% for category in categories %}
+<div class="blog-section" id="category-{{ category.id }}" style="{% if not forloop.first %}display:none{% endif %}">
+    {% for blog in category.types.all %}
+    <div class="blog-card">
+        <div class="image-container">
+            <div class="top-title text-dark">{{ blog.title }}</div>
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+        </div>
+        <div class="blog-content">
+            <div class="read-info">{{ blog.read_time }} Read • {{ blog.publish_date }}</div>
+            <div>{{ blog.description|truncatewords:12 }}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+
+
+<!-- More Button -->
+<button class="more-button">More ↓</button>
+
+<script>
+    function showCategory(id, btn) {
+        // Hide all sections
+        document.querySelectorAll('.blog-section').forEach(function(section) {
+            section.style.display = 'none';
+        });
+
+        // Remove active class from all tabs
+        document.querySelectorAll('.tab-button').forEach(function(button) {
+            button.classList.remove('active');
+        });
+
+        // Show selected section and force row layout
+        const selected = document.getElementById('category-' + id);
+        selected.style.display = 'flex';
+        selected.style.flexDirection = 'row';  // ✅ Ensures horizontal layout
+
+        // Activate clicked tab
+        btn.classList.add('active');
+    }
+
+    // Set first tab active on load
+    document.addEventListener('DOMContentLoaded', function () {
+        const firstTab = document.querySelector('.tab-button');
+        if (firstTab) {
+            firstTab.classList.add('active');
+        }
+    });
+</script>
+
+{% endblock %}
